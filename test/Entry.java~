@@ -1,0 +1,65 @@
+import java.util.Scanner;
+
+import net.galmiza.nanolab.engine.Init;
+import net.galmiza.nanolab.engine._LibTools;
+import net.galmiza.nanolab.engine.Parser;
+
+
+public class Entry {
+
+	static Parser parser;
+	
+	public static void main(String[] args) {
+
+
+		/*try {
+			// Generate a key of 16 bytes
+			byte[] k = Security.generateKey(16, 25, 3, 67);
+			String[] values = {
+				
+			};
+	
+			for (String s : values)
+				System.out.println(s+"   ::   "+new String(Security.encrypt(s.getBytes(), k)));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}*/
+		
+		
+		// Parser
+		try {
+			parser = new Parser();
+			_LibTools.parser = parser;
+			
+			// Load configuration
+			Init.loadOperators(parser);
+			Init.loadVariables(parser);
+			Init.loadNativeFunctions(parser);
+			Init.loadScriptedFunctions(parser);
+			
+			// Run test cases
+			new Test(parser).run();
+			
+			Scanner in = new Scanner(System.in);
+			do {
+			    String query = in.nextLine();
+			    if (query.equals("exit")) {
+			    	in.close();
+			    	break;
+			    }
+			    try {
+			    	System.out.println("> "+parser.runExpression(query));
+				} catch (Exception e) {  e.printStackTrace(); }
+			    
+			} while (true);
+			in.close();
+			System.out.println("Goodbye");
+			
+		} catch (Exception e) {		e.printStackTrace();	} // TODO
+		
+		
+		
+	}
+
+}
