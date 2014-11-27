@@ -3,6 +3,7 @@ Nanolab Java implementation
 
 ## Introduction
 Nanolab is a high level numerical computing scripting language. It allows scalar, list, matrix, string manipulation and implementation of algorithms.
+
 The Nanolab Java implementation allows easy integration with any Java applications.
 
 ## About
@@ -16,6 +17,8 @@ The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/d
 
 # Getting started
 Nanolab for Java comes as a standard Java package.
+
+Drag and drop the package into your project and you are done!
 
 ## Start the parser
 You first need to create a Parser object.
@@ -41,11 +44,11 @@ You are ready to go!
 #!java
 parser.runExpression("m = {{1,3,5},{2,4,6}}");
 parser.runExpression("m2 = transpose(m)");
-parser.runExpression("value = m2[2][1]]");
+parser.runExpression("value = m2[2][1]");
 ```
 
 ## Access the variables
-The Node class let you interact with the variables.
+The Node class lets you interact with the variables.
 ```
 #!java
 Node node = parser.expandNode("value");
@@ -84,4 +87,3 @@ static Pointer split() { // split(separator, string)
 #!java
 parser.addFunction("split", split(), Function.TYPE_BUILT_IN);
 ```
-
