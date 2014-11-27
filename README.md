@@ -11,7 +11,7 @@ Nanolab was initially designed to bring an easy to use scripting language for Ja
 
 ## Documentation
 
-The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Language_reference.pdf) introduce the language and its features.
+The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Language_reference.pdf) introduces the language and its features.
 
 The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Function_reference.pdf) introduces the built-in functions that come with the implementation.
 
@@ -44,7 +44,7 @@ You are ready to go!
 #!java
 parser.runExpression("m = {{1,3,5},{2,4,6}}");
 parser.runExpression("m2 = transpose(m)");
-parser.runExpression("value = m2[2][1]");
+parser.runExpression("value = m2[2][1]*sin(Pi/3!)");
 ```
 
 ## Access the variables
