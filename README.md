@@ -16,9 +16,9 @@ The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/d
 The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Function_reference.pdf) introduces the built-in functions that come with the implementation.
 
 # Getting started
-Nanolab for Java comes as a standard Java package.
+Nanolab for Java comes as a standard Java package. It uses the Jama library for matrix operations.
 
-Drag and drop the package into your project and you are done!
+Drag and drop these packages into your project and you are done!
 
 ## Start the parser
 You first need to create a Parser object.
@@ -87,3 +87,9 @@ static Pointer split() { // split(separator, string)
 #!java
 parser.addFunction("split", split(), Function.TYPE_BUILT_IN);
 ```
+
+
+# Android
+You can download an implementation on Android on [Google Play](https://play.google.com/store/apps/details?id=net.galmiza.android.nanolab).
+
+The application lets you use Nanolab from a command line screen and lets you draw nice graphics!
