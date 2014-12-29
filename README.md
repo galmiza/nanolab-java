@@ -18,7 +18,7 @@ The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/d
 
 # Getting started
 Nanolab for Java comes as a standard Java package.  
-It uses the Jama library for matrix operations.
+It uses the [Jama](http://math.nist.gov/javanumerics/jama/) library for matrix operations.
 
 Drag and drop these packages into your project and you are done!
 
