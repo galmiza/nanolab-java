@@ -2,17 +2,18 @@ Nanolab Java implementation
 ================
 
 ## Introduction
-Nanolab is a high level numerical computing scripting language. It allows scalar, list, matrix, string manipulation and implementation of algorithms.
+Nanolab is a high level numerical computing scripting language.  
+It allows scalar, list, matrix, string manipulation and implementation of algorithms.
 
 The Nanolab Java implementation allows easy integration with any Java applications.
 
 ## About
-Nanolab was initially designed to bring an easy to use scripting language for Java games. It naturally evolved into a robust fully documented language.
+Nanolab was initially designed to bring an easy to use scripting language for Java games.  
+It naturally evolved into a robust fully documented language.
 
 ## Documentation
 
-The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Language_reference.pdf) introduces the language and its features.
-
+The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Language_reference.pdf) introduces the language and its features.  
 The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Function_reference.pdf) introduces the built-in functions that come with the implementation.
 
 # Getting started
