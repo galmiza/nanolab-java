@@ -1,22 +1,38 @@
+import java.util.Scanner;
+
+import net.galmiza.nanolab.engine.Init;
+import net.galmiza.nanolab.engine._LibTools;
 import net.galmiza.nanolab.engine.Parser;
 
-public class Test {
 
-	// Test cases
-	private Parser parser;
-	private int failedCount = 0;
-	private int passedCount = 0;
-	private int skippedCount = 0;
-	
-	public Test(Parser parser) {
-		this.parser = parser;
+public class SelfTest {
+
+	static Parser parser;
+	private static int failedCount = 0;
+	private static int passedCount = 0;
+	private static int skippedCount = 0;
+
+	// Entry point
+	public static void main(String[] args) {
+		
+		// Parser
+		try {
+			parser = new Parser();
+			_LibTools.parser = parser;
+			
+			// Load configuration
+			Init.loadOperators(parser);
+			Init.loadVariables(parser);
+			Init.loadNativeFunctions(parser);
+			Init.loadScriptedFunctions(parser);
+			
+			// Run test cases
+			run();
+			
+		} catch (Exception e) {		e.printStackTrace();	}
 	}
-	
-	/**
-	 * TODO
-	 * as possible, add one or several error cases
-	 */
-	public void run() {
+
+	private static void run() {
 		
 		// String concat
 		run("\"hello\"+\"world\"", "\"helloworld\"");
@@ -272,24 +288,18 @@ public class Test {
 		System.out.println("Total failed: "+failedCount);
 		System.out.println("Total skipped: "+skippedCount);
 		System.out.println("Success rate: "+((1f*passedCount)/(passedCount+failedCount)));
-
 	}
 	
-	void run(String input, String expected) {
+	// Test a single expression and update test stats
+	private static void run(String input, String expected) {
 		String result = null;
 		try {
 			System.out.println("Testing: "+input);
 			
-			// step by step for understanding
 			input = parser.processExpression(input);
-			//Node node = parser.expandNode(input);
-			//_LibAlgorithm.return_ = null;
-			//parser.runNode(node);
 			result = parser.runExpression(input);
-			//result = node.toString();
 			
 			if (expected.equals("")) expected = input;
-			
 			if (expected.equals("SKIP")) {
 				skippedCount++;
 			} else if (!result.equals(expected)) {
@@ -297,13 +307,10 @@ public class Test {
 			} else {
 				passedCount++;
 			}
-				
 			
 		} catch (Exception e) {
 			failedCount++;
 			System.err.println("FAILED: "+String.format("[%s] gave [%s] expected [%s]", input, result, expected));
 		}
 	}
-
-	
 }

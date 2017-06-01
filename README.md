@@ -12,9 +12,8 @@ Nanolab was initially designed to bring an easy to use scripting language for Ja
 It naturally evolved into a robust fully documented language.
 
 ## Documentation
-
-The [language reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Language_reference.pdf) introduces the language and its features.  
-The [function reference](https://bitbucket.org/galmiza/nanolab-java/src/master/documentation/Nanolab_Function_reference.pdf) introduces the built-in functions that come with the implementation.
+The [language reference](http://galmiza.net/public/nanolab/Nanolab_Language_reference.pdf) introduces the language and its features.  
+The [function reference](http://galmiza.net/public/nanolab/Nanolab_Function_reference.pdf) introduces the built-in functions that come with the implementation.
 
 
 # Test in a command line terminal
@@ -23,27 +22,22 @@ Clone the repo in your local drive
 #!shell
 git clone https://github.com/galmiza/nanolab-java
 ```
-Generate byte code recursively for all java files (marked as *.java)
+Jump into the nanolab-java folder
 ```
 #!shell
-javac *.java -Xlint:unchecked
+cd nanolab-java
 ```
-Generate an executable parser.jar (manifest.txt defines Entry as entry class)
-```
-#!shell
-jar cvfm parser.jar manifest.txt *.class net Jama
-```
-You may now delete all *.class files
+Compile nanolab sources and generate jar
 ```
 #!shell
-find . -name "*.class" -type f -delete
+./build.sh
 ```
-Run the executable parser.jar
+Compile test sources and run the self test or a live interpreter
 ```
 #!shell
-java -jar parser.jar
+./test.sh
 ```
-Test cases are run then you are free to go!
+
 
 # Developer guide
 Nanolab for Java comes as a standard Java package.  

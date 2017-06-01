@@ -5,10 +5,9 @@ import net.galmiza.nanolab.engine._LibTools;
 import net.galmiza.nanolab.engine.Parser;
 
 
-public class Entry {
+public class Interpreter {
 
 	static Parser parser;
-	
 	public static void main(String[] args) {
 		
 		// Parser
@@ -22,9 +21,7 @@ public class Entry {
 			Init.loadNativeFunctions(parser);
 			Init.loadScriptedFunctions(parser);
 			
-			// Run test cases
-			new Test(parser).run();
-			
+			// Get user input until "exit" is typed
 			Scanner in = new Scanner(System.in);
 			do {
 			    String query = in.nextLine();
@@ -38,12 +35,7 @@ public class Entry {
 			    
 			} while (true);
 			in.close();
-			System.out.println("Goodbye");
 			
-		} catch (Exception e) {		e.printStackTrace();	} // TODO
-		
-		
-		
+		} catch (Exception e) {		e.printStackTrace();	}
 	}
-
 }
